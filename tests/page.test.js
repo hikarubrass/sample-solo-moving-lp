@@ -82,6 +82,16 @@ test('ページに書いてある絵は、計算どおりの積み方になっ�
   assert.ok(text.includes(`あと${books.space}箱分`) && text.includes(`あと${books.rest}kg`));
 });
 
+test('節の見出しは文節ごとに分かれ、文節は、幅いっぱいに収まる9字まで', () => {
+  const headings = [...index.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]);
+  assert.equal(headings.length, index.match(/<h2/g).length);
+  for (const heading of headings) {
+    const phrases = [...heading.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
+    assert.equal(heading, `<span class="hira">${phrases.map((phrase) => `<span>${phrase}</span>`).join('<wbr>')}</span>`);
+    for (const phrase of phrases) assert.ok(phrase.length <= 9, phrase);
+  }
+});
+
 test('荷物を選ぶ所は、計算の荷物と最初の数に合う', () => {
   const boxes = [...index.matchAll(/type="checkbox"[^>]*data-goods="(\w+)"( checked)?/g)];
   const counts = [...index.matchAll(/data-count="(\w+)">(\d+)</g)];

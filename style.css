@@ -27,6 +27,7 @@
   --tape: #2FD084; /* 養生テープ。押して先へ進む所だけ */
   --tape-on: #5BE3A4;
   --g: 20px; /* 左右の余白 */
+  --h2: 1.5rem; /* 節の見出し */
 }
 
 /* 土台 */
@@ -140,9 +141,18 @@ label,
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-h2.hira {
-  font-size: min(1.5rem, 8.4vw);
+/* 改行するのは、文節のあいだ（wbr）だけ。いちばん長い文節は9字なので、
+   置かれた幅の 1 / (9 × 1.32) = 8.4% までの大きさなら、どの幅でも1行に収まる */
+h2 {
+  container-type: inline-size;
+}
+h2 .hira {
+  display: block;
+  font-size: min(var(--h2), 8.4cqi);
   text-wrap: balance;
+}
+h2 .hira span {
+  white-space: nowrap;
 }
 .num {
   display: inline-block;
@@ -1196,8 +1206,8 @@ footer p {
 }
 
 @media (max-width: 359px) {
-  h2.hira {
-    font-size: min(1.3125rem, 7.5vw);
+  :root {
+    --h2: 1.3125rem;
   }
   .count {
     grid-template-columns: 42px 1fr auto;
@@ -1260,9 +1270,7 @@ footer p {
 @media (min-width: 40em) {
   :root {
     --g: 40px;
-  }
-  h2.hira {
-    font-size: 2rem;
+    --h2: 2rem;
   }
   .hero h1 {
     font-size: 4rem;
@@ -1306,6 +1314,7 @@ footer p {
   /* 左の端をそろえる。広い画面では中身を1312pxで止める */
   :root {
     --g: max(64px, calc(50vw - 656px));
+    --h2: 2.375rem;
   }
   .bar,
   .hero {
@@ -1313,9 +1322,6 @@ footer p {
   }
   .wrap {
     max-width: none;
-  }
-  h2.hira {
-    font-size: 2.375rem;
   }
   .hero {
     height: calc(100vh - 44px);
@@ -1759,9 +1765,6 @@ footer p {
   }
   td {
     font-size: 0.875rem;
-  }
-  h2.hira {
-    font-size: 7.5vw;
   }
   .count {
     grid-template-columns: 52px 1fr;
