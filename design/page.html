@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ホロイチ引越便｜この部屋、軽トラ1台に載りますか。【制作サンプル】</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="vh" href="#main">本文へ進む</a>
+<div class="bar on-dark"><div class="wrap"><span>制作サンプル・架空の会社です</span><a href="#made">工夫した点</a></div></div>
+<main id="main">
+<div class="hero">
+  <header class="head"><span class="logo">ホロイチ引越便</span><a class="tape s" href="#contact">見積もりを頼む</a></header>
+  <div class="copy">
+    <p class="eyebrow">ひとり暮らしの引っ越し</p>
+    <h1 class="hira"><span>この部屋、</span><span>軽トラ1台に</span><span>載りますか。</span></h1>
+    <p class="lead">冷蔵庫、洗濯機、ふとん、箱が少し。電話で説明する前に、画面の荷台へ積んで確かめられます。</p>
+  </div>
+  <div class="car" data-scene="t1"></div>
+  <div class="road on-dark"><div class="act"><a class="tape" href="#load">自分の荷物を積んでみる</a><p class="price">平日・同じ市内なら、1台22,000円<span class="nw">（見本の金額・税込）</span></p></div></div>
+</div>
+
+<section class="load" id="load">
+  <div style="background:var(--asa)"><div class="intro">
+    <h2 class="hira">持っていくものを、<wbr>荷台に<wbr>積んでください。</h2>
+    <p>はじめは、見本の部屋の荷物が積んであります。いらないものは降ろし、足りないものは足してください。</p>
+    <div class="tools"><button class="line" id="empty">荷台を空にする</button><button class="plain" id="reset">見本の部屋に戻す</button></div>
+  </div></div>
+  <div class="deck">
+    <div class="left"><div class="stage" id="stage">
+      <div class="gauges" id="gauges"></div>
+      <div class="scene" id="scene"></div>
+      <p class="result" id="result" role="status"></p>
+    </div></div>
+    <div>
+      <div class="pick">
+        <fieldset><legend>大きいもの</legend><div class="floor" id="floor"></div></fieldset>
+        <div class="counts" role="group" aria-labelledby="ct"><p class="t" id="ct">数で入れるもの</p><div id="counts"></div></div>
+      </div>
+      <div class="goal"><p class="yen" id="yen"></p><a class="tape" href="#contact">この荷物で見積もりを頼む</a>
+        <p class="note">載るかどうかの目安です。奥と手前に積む分を、1枚の絵に広げています。荷物の大きさと重さは見本の値なので、実際の引っ越しの判断には使えません。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="half">
+  <div class="txt"><h2 class="hira">自転車を載せると、<wbr>荷台の半分が<wbr>なくなります。</h2>
+  <p>上に箱を積めないので、見た目より場所を取ります。同じ市内なら、自転車だけ自分で乗っていくと、1台で済むことがあります。</p>
+  <a class="line" style="display:inline-flex;align-items:center;text-decoration:none" href="#stage" id="addbike">自転車を載せてみる</a></div>
+  <div class="bike" data-scene="bike"></div><div class="ground"></div>
+</section>
+<section class="books">
+  <div class="pic2" data-scene="t7"></div>
+  <div class="txt"><h2 class="hira">本の箱は、<wbr>すきまを残して<wbr>満員になります。</h2>
+  <p>冷蔵庫と洗濯機に、本の箱を13個。場所はまだ13箱分あるのに、重さはあと15kgしかありません。本が多い人は、箱の数を先に教えてください。</p></div>
+  <div class="cap"><span>場所 <b>あと13箱分</b></span><span>重さ <b>あと15kg</b></span></div>
+</section>
+
+<section class="price-s" id="price"><div class="wrap">
+  <div><h2 class="hira">伝票に書いた<wbr>金額のまま、<wbr>当日を迎えます。</h2>
+  <p class="lead">荷物と階数が見積もりと同じなら、当日に金額は増えません。箱が増えたら、前の日までに教えてください。載るかを確かめて、金額を出し直します。</p></div>
+  <div class="slip"><h3>3階の部屋から、1階の部屋へ</h3><dl><div><dt>平日・同じ市内・1台</dt><dd>22,000円</dd></div><div><dt>いまの部屋が3階でエレベーターなし</dt><dd>3,000円</dd></div><div><dt>合計</dt><dd>25,000円</dd></div></dl></div>
+  <div class="r"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">平日の引っ越し</th><th role="columnheader" scope="col">1台</th><th role="columnheader" scope="col">2台</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">同じ市内（15kmまで）</th><td role="cell">22,000円</td><td role="cell">44,000円</td></tr><tr role="row"><th role="rowheader" scope="row">となりの市など（50kmまで）</th><td role="cell">30,000円</td><td role="cell">60,000円</td></tr></tbody></table>
+  <p style="margin-top:10px">見本の金額・税込。実際の相場ではありません。</p>
+  </div>
+  <div class="extra"><h3>足すもの（車の台数に関係なく、1回の引っ越しにつき）</h3><ul><li><span>土曜・日曜・祝日</span><b>4,000円</b></li><li><span>エレベーターのない3階以上（いまの部屋と新しい部屋、それぞれ）</span><b>3,000円</b></li></ul>
+  <h3>この金額に入っているもの</h3><p>作業する人2人、毛布とベルト、洗濯機のホースの付け外し、高速道路を使わない移動</p>
+  <h3>50kmを超えるとき</h3><p>受けていません。</p></div>
+</div></section>
+
+<section class="day">
+  <div class="wrap top"><div><h2 class="hira">冷蔵庫の<wbr>コンセントは、<wbr>前の日に<wbr>抜いてください。</h2>
+  <p class="lead">霜がとけた水が、運ぶ途中でこぼれるのを防ぐためです。抜く時間は機種でちがうので、説明書を見てください。平日・同じ市内・1台の、見本の1日です。</p></div><div class="fridge" id="fridge"></div></div>
+  <div class="way"><ol>
+    <li><b>前の日</b>冷蔵庫を空にして、コンセントを抜く。たまった水を捨てる。洗濯機も水を抜いておく。</li>
+    <li><b>9:00</b>いまの部屋に着く。玄関と廊下に毛布をあて、運ぶ順番を決める。</li>
+    <li><b>9:20</b>冷蔵庫から積む。重いものを前、箱をすきまに。テレビは最後に上へ。</li>
+    <li><b>10:20</b>部屋に残ったものがないか、一緒に見て出発。<span class="car2" data-scene="t1"></span></li>
+    <li><b>11:00</b>新しい部屋に着く。冷蔵庫と洗濯機を、使う場所まで運ぶ。</li>
+    <li><b>11:50</b>傷がないかを一緒に確かめて、伝票の金額を払う。</li></ol></div>
+  <p class="after"><span class="wrap" style="display:block;padding-inline:0">作業の人が乗ると軽トラは満席です。新しい部屋へは、電車などで先に向かってください。</span></p>
+</section>
+
+<section class="no">
+  <div class="txt"><h2 class="hira">ピアノは、<wbr>荷台に載せません。</h2>
+  <p>重さと運び方が、軽トラと2人の作業に合わないためです。ピアノを運ぶ専門の会社に頼んでください。</p>
+  <p><b>ほかに運ばないもの</b><br>現金と通帳、宝石、灯油やガスのボンベ、生きもの。現金や通帳は、自分のかばんで運んでください。</p>
+  <p><b>ほかにしない作業</b><br>エアコンの取り外しと取り付け、いらない家具の引き取り。</p></div>
+  <div class="sc"><div class="t" data-scene="t1"></div><div class="pn" id="piano"></div></div>
+</section>
+
+<section class="faq"><div class="wrap"><h2 class="hira">頼む前に、<wbr>聞かれそうなこと。</h2><dl>
+  <div><dt>折りたためないマットレスは載りますか。</dt><dd>シングルの長さは、軽トラの荷台とほぼ同じです。絵だけでは決められないので、見積もりに長さと厚さを書いてください。</dd></div>
+  <div><dt>箱がいくつになるか、まだ分かりません。</dt><dd>多めの数で頼んでください。減った分は、前の日までの連絡で直します。</dd></div>
+  <div><dt>見積もりだけでもお金はかかりますか。</dt><dd>かかりません。見積もりを見てから、頼むかどうかを決めてください。</dd></div>
+  <div><dt>取りやめると、いくらかかりますか。</dt><dd>3日前までは0円です。2日前は見積もりの20％、前の日は30％、当日は50％をいただきます。</dd></div>
+  <div><dt>雨でも運べますか。</dt><dd>荷台に幌を張るので運べます。ふとんとテレビには、ぬれないように袋をかけます。強い風や大雪で危ないときは、日を変える相談をします。</dd></div>
+</dl></div></section>
+
+<section class="quote" id="contact"><div class="wrap">
+  <div><h2 class="hira">荷台に<wbr>積んだものを、<wbr>そのまま<wbr>送れます。</h2>
+  <p class="warn">このフォームは見本です。入力した内容は送られず、保存もされません。本当の名前とメールアドレスは入れないでください。</p>
+  <div class="tag"><h3>持っていくもの</h3><p id="tagtext">荷物はまだ選んでいません。このままでも頼めます。</p><p class="sum" id="tagsum" hidden></p><a href="#load" id="taglink">荷物を積む</a></div>
+  <button class="plain" style="margin-top:16px">見本の内容を入れる</button></div>
+  <form onsubmit="return false">
+    <fieldset class="field"><legend>いまの部屋（任意）</legend><div class="opt"><label><input type="radio" name="a">1・2階</label><label><input type="radio" name="a">3階以上でエレベーターあり</label><label><input type="radio" name="a" checked>3階以上でエレベーターなし</label></div></fieldset>
+    <fieldset class="field"><legend>新しい部屋（任意）</legend><div class="opt"><label><input type="radio" name="b">1・2階</label><label><input type="radio" name="b">3階以上でエレベーターあり</label><label><input type="radio" name="b">3階以上でエレベーターなし</label><label><input type="radio" name="b">まだ決まっていない</label></div></fieldset>
+    <fieldset class="field"><legend>引っ越しの時期（任意）</legend><div class="opt"><label><input type="radio" name="c">1か月以内</label><label><input type="radio" name="c">1〜3か月先</label><label><input type="radio" name="c">まだ決めていない</label></div></fieldset>
+    <div class="field"><label for="m">荷物で気になること（任意・300字まで）</label><span class="note">例）折りたためないマットレスがあります</span><textarea id="m"></textarea></div>
+    <div class="field bad"><label for="n">お名前（必須・50字まで）</label><span class="note">例）見本 花子</span><input id="n" type="text"><p class="err">お名前を入れてください。例）見本 花子</p></div>
+    <div class="field"><label for="e">メールアドレス（必須）</label><span class="note">例）hanako@example.com</span><input id="e" type="email"></div>
+    <button class="tape">見積もりを頼む</button>
+  </form>
+</div></section>
+
+<section class="made on-dark" id="made"><div class="wrap"><h2 class="hira">この見本で<wbr>工夫した点</h2><dl>
+  <div><dt>頼む前の迷いを、1つにしぼる</dt><dd>引っ越しの不安はいろいろありますが、このLPは「軽トラに載るか」だけに答えます。見出し、絵、フォームまで、同じ話でつなげました。</dd></div>
+  <div><dt>説明の代わりに、積んでもらう</dt><dd>荷物を選ぶと荷台が埋まり、場所と重さの残りが変わります。載らないときは、何を別にすればよいかも出します。</dd></div>
+  <div><dt>積んだものが、見積もりに入る</dt><dd>荷物を書き直さずに頼めます。受ける側も、最初の連絡で荷物の量が分かる作りです。</dd></div>
+  <div><dt>金額が変わる条件を、先に書く</dt><dd>階段、土日、取りやめの料金を、頼む前に読めるようにしました。</dd></div>
+  <div><dt>お客様の声は載せていません</dt><dd>架空の会社なので、評判や件数の代わりに、荷台の絵と伝票の例で説明しています。実際のLPでは、許可をもらった声を入れられます。</dd></div>
+</dl></div></section>
+</main>
+<footer><div class="wrap"><span class="logo">ホロイチ引越便</span><p>みほん市（架空の場所）／8:30〜18:00</p><p>このページは、LP制作の見本です。会社・場所・金額はすべて架空で、引っ越しの受付はしていません。電話番号と住所は載せていません。</p></div></footer>
+<script src="pack.js"></script><script src="art.js"></script><script src="page.js"></script>
+</body></html>
