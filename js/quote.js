@@ -40,10 +40,10 @@
 
   form.addEventListener('input', recheck);
 
-  // Tab で長い欄に移ると、ブラウザは1行目だけを見せることがある。画面に入る高さなら、欄の端まで見せる
+  // Tab で欄に移ると、ブラウザは欄の一部だけを見せて止まることがある。画面に入る高さなら、欄の端まで見せる
   form.addEventListener('keyup', (event) => {
     const input = event.target;
-    if (event.key !== 'Tab' || !input.matches('textarea')) return;
+    if (event.key !== 'Tab' || !input.matches('input, textarea')) return;
     if (input.offsetHeight < window.innerHeight) input.scrollIntoView({ block: 'nearest' });
   });
 
