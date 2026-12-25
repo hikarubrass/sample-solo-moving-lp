@@ -1,0 +1,1847 @@
+@font-face {
+  font-family: "MP1";
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/mplus1-500.woff2) format("woff2");
+}
+@font-face {
+  font-family: "MP1";
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/mplus1-700.woff2) format("woff2");
+}
+@font-face {
+  font-family: "MP1";
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/mplus1-900.woff2) format("woff2");
+}
+:root {
+  --asa: #F6B9B3; /* 朝の空。最初の画面・荷台の節 */
+  --asa-pale: #FCE9E6; /* うすい朝。自転車と本、見積もり */
+  --shiro: #FFFFFF;
+  --sumi: #1D1C20; /* 文字、選んだ印 */
+  --michi: #33343B; /* 道路。地面の帯、工夫した点 */
+  --hai: #5B5D66; /* 補足の文字 */
+  --sen: #8B8E98; /* 入力欄・ボタンの線 */
+  --tape: #2FD084; /* 養生テープ。押して先へ進む所だけ */
+  --tape-on: #5BE3A4;
+  --g: 20px; /* 左右の余白 */
+}
+
+/* 土台 */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--shiro);
+  color: var(--sumi);
+  font: 500 1rem / 1.8 "MP1", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  overflow-x: hidden;
+  overflow-x: clip;
+  line-break: strict;
+}
+svg {
+  display: block;
+}
+svg text {
+  font-family: "MP1", sans-serif;
+}
+p,
+h1,
+h2,
+h3,
+dl,
+dd,
+ul,
+ol,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -80px;
+  z-index: 20;
+  background: #fff;
+  padding: 10px 18px;
+  font-weight: 700;
+}
+.skip:focus {
+  top: 8px;
+}
+.copy:focus {
+  outline: 0;
+  box-shadow: none;
+}
+button,
+label,
+.tape {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--sumi);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+.on-dark :focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 3px var(--sumi);
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: var(--g);
+}
+
+/* 平体。段ボールやトラックの横腹に刷る、平たくつぶした太い字 */
+.hira {
+  font-weight: 900;
+  width: calc(100% / 1.32);
+  transform: scaleX(1.32);
+  transform-origin: 0 0;
+  line-height: 1.24;
+  font-feature-settings: "palt";
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+h2.hira {
+  font-size: min(1.5rem, 8.4vw);
+  text-wrap: balance;
+}
+.num {
+  display: inline-block;
+  font-weight: 900;
+  transform: scaleX(1.32);
+  transform-origin: 0 100%;
+  margin-right: 0.36em;
+  line-height: 1;
+}
+.num.d3 {
+  margin-right: 0.66em;
+}
+.num.d2 {
+  margin-right: 0.46em;
+}
+.num.d1 {
+  margin-right: 0.27em;
+}
+
+/* 養生テープのボタン */
+.tape {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 8px 34px;
+  border: 0;
+  background: none;
+  color: var(--sumi);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+}
+.tape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 1px, transparent 1px 5px), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.055) 0 1px, transparent 1px 5px), var(--tape);
+  clip-path: polygon(0 0, 6px 8.33%, 0 16.6%, 6px 25%, 0 33.3%, 6px 41.6%, 0 50%, 6px 58.3%, 0 66.6%, 6px 75%, 0 83.3%, 6px 91.6%, 0 100%, 100% 100%, calc(100% - 6px) 91.6%, 100% 83.3%, calc(100% - 6px) 75%, 100% 66.6%, calc(100% - 6px) 58.3%, 100% 50%, calc(100% - 6px) 41.6%, 100% 33.3%, calc(100% - 6px) 25%, 100% 16.6%, calc(100% - 6px) 8.33%, 100% 0);
+}
+.tape:hover::before {
+  background-color: var(--tape-on);
+}
+.tape:active {
+  transform: translateY(2px);
+}
+.tape.s {
+  min-height: 44px;
+  padding: 4px 20px;
+  font-size: 0.9375rem;
+}
+.line {
+  min-height: 48px;
+  padding: 6px 18px;
+  border: 2px solid var(--sumi);
+  border-radius: 0;
+  background: var(--shiro);
+  font-weight: 700;
+  cursor: pointer;
+}
+.line:hover {
+  background: var(--asa-pale);
+}
+.plain {
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+}
+
+/* 帯と最初の画面 */
+.bar {
+  background: var(--sumi);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.bar .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  max-width: none;
+}
+.bar a {
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.hero {
+  background: var(--asa);
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px var(--g);
+}
+.logo {
+  font-weight: 900;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-decoration: none;
+  display: inline-block;
+  transform: scaleX(1.32);
+  transform-origin: 0 50%;
+  white-space: nowrap;
+  margin-right: 2em;
+}
+.hero .eyebrow {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.hero h1 {
+  font-size: min(11.5vw, 3.5rem);
+  line-height: 1.13;
+  margin: 2px 0 8px;
+  white-space: nowrap;
+  letter-spacing: -.01em;
+}
+.hero h1 span {
+  display: block;
+}
+.hero .copy {
+  padding: 4px var(--g) 0;
+}
+.hero .lead {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.hero .car {
+  position: relative;
+  height: clamp(150px, calc(100vh - 466px), 84vw);
+  height: clamp(150px, calc(100svh - 466px), 84vw);
+  margin-top: 6px;
+}
+.hero .car svg {
+  position: absolute;
+  right: -3px;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+}
+.road {
+  background: var(--michi);
+  color: #fff;
+}
+.hero .road {
+  padding: 6px var(--g) 14px;
+  margin-top: -4.4vw;
+  padding-top: calc(4.4vw + 4px);
+}
+.hero .car {
+  z-index: 1;
+}
+.act .tape {
+  width: 100%;
+}
+.hero .price {
+  font-size: 0.875rem;
+  word-break: keep-all;
+  line-height: 1.5;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* 荷台に積む */
+.load .intro {
+  background: var(--asa);
+  padding: 56px var(--g) 24px;
+}
+.load .intro p {
+  margin-top: 12px;
+  max-width: 34em;
+}
+.load .tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--asa);
+  overflow: hidden;
+}
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.4rem, 1fr));
+  padding: 8px var(--g) 0;
+  gap: 0 16px;
+  min-height: 79px;
+}
+.gauge .k {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  display: block;
+}
+.gauge .v {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+.gauge .num {
+  font-size: 2.25rem;
+}
+.gauge.zero .v {
+  background: var(--sumi);
+  color: #fff;
+  padding: 2px 8px 3px;
+  margin-left: -8px;
+  width: fit-content;
+}
+.gauge.zero .num {
+  font-size: 1.9rem;
+}
+.meter {
+  display: block;
+  height: 9px;
+  margin-top: 6px;
+  position: relative;
+}
+.meter.sp {
+  background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 2px), var(--asa) calc(5% - 2px) 5%), linear-gradient(90deg, var(--sumi) var(--f), var(--aki, #fff) var(--f));
+  background-size: 100% 100%;
+}
+.meter.kg {
+  border-bottom: 2px solid var(--sumi);
+  background: repeating-linear-gradient(90deg, var(--sumi) 0 2px, transparent 2px calc((100% - 2px) / 7)) 0 100% / 100% 5px no-repeat;
+}
+.meter.kg::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: var(--f);
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top: 9px solid var(--sumi);
+  border-bottom: 0;
+}
+.two .gauges {
+  gap: 0 12px;
+  min-height: 129px;
+  align-content: start;
+}
+.two .scene {
+  height: calc(clamp(150px, 31vh, 270px) - 50px);
+  height: calc(clamp(150px, 31svh, 270px) - 50px);
+}
+.two .out {
+  grid-column: 1/-1;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.two .gauge h3 {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  font-weight: 700;
+  border-bottom: 2px solid var(--sumi);
+  padding-bottom: 2px;
+  margin-bottom: 4px;
+}
+.two .gauge .row {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.two .gauge .row b {
+  font-weight: 900;
+  font-size: 1.875rem;
+  line-height: 1;
+  margin-inline: 2px;
+}
+.scene {
+  position: relative;
+  height: clamp(150px, 31vh, 270px);
+  height: clamp(150px, 31svh, 270px);
+}
+.scene svg {
+  position: absolute;
+  right: -2px;
+  bottom: -1px;
+  height: 100%;
+  width: auto;
+}
+.two .scene svg {
+  width: 100%;
+  right: 0;
+}
+.result {
+  background: var(--michi);
+  color: #fff;
+  padding: 7px var(--g) 9px;
+  min-height: 64px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-feature-settings: "palt";
+}
+.result .mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 429px) {
+  .result {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 389px) {
+  .result {
+    min-height: 84px;
+  }
+}
+.pick {
+  padding: 16px var(--g) 0;
+}
+.pick legend,
+.pick .t {
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0;
+  line-height: 1.6;
+}
+.floor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(4.1rem, 22%), 1fr));
+  gap: 4px;
+  margin-top: 2px;
+}
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  padding-bottom: 4px;
+}
+.item input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.item .pic {
+  height: 74px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 3px solid var(--sumi);
+}
+.item .pic svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+.item:nth-child(n + 5) .pic {
+  height: 50px;
+}
+.item .nm {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-feature-settings: "palt";
+  letter-spacing: -.03em;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  padding-top: 6px;
+  min-height: 44px;
+}
+.par {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: -.45em;
+}
+.item .ck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--sumi);
+  background: #fff;
+}
+.item input:checked ~ .pic svg {
+  opacity: 0.42;
+  filter: grayscale(1);
+}
+.item input:checked ~ .pic {
+  border-bottom-style: dashed;
+}
+.item input:checked ~ .ck {
+  background: var(--sumi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.4 5.6 11 12 3.4' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E") center / 14px;
+}
+.item input:checked ~ .nm {
+  font-weight: 700;
+}
+.item input:focus-visible ~ .pic {
+  outline: 3px solid var(--sumi);
+  outline-offset: 3px;
+}
+.item:hover .pic {
+  background: var(--asa-pale);
+}
+.counts {
+  margin-top: 8px;
+}
+.count {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--sen);
+  padding: 6px 0;
+  min-height: 60px;
+  line-height: 1.35;
+  font-size: 0.9375rem;
+}
+.count .pic svg {
+  height: 40px;
+  width: auto;
+}
+.count small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--hai);
+}
+.step {
+  display: flex;
+  align-items: center;
+}
+.step button {
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--sumi);
+  background: #fff;
+  font-weight: 900;
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.step button[disabled] {
+  border-color: var(--sen);
+  border-style: dashed;
+  color: var(--sen);
+  cursor: default;
+}
+.step .n {
+  min-width: 46px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 1.375rem;
+}
+
+/* 固定した荷台の下に隠れないようにする */
+.item input,
+.step button {
+  scroll-margin: calc(clamp(150px, 31vh, 270px) + 170px) 0 24px;
+  scroll-margin: calc(clamp(150px, 31svh, 270px) + 170px) 0 24px;
+}
+.goal {
+  padding: 20px var(--g) 72px;
+}
+.goal .yen {
+  font-weight: 700;
+  margin-bottom: 10px;
+  min-height: 1.8em;
+}
+.goal .tape {
+  width: 100%;
+  padding-inline: 18px;
+}
+.note {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--hai);
+}
+.goal .note {
+  margin-top: 14px;
+}
+.nw {
+  display: inline-block;
+}
+.tag a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* 足した荷物が下りる動きと、2台目が来る動き */
+@keyframes orosu {
+  from {
+    transform: translateY(-190px);
+  }
+  72% {
+    transform: none;
+  }
+  84% {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: none;
+  }
+}
+.fresh {
+  animation: orosu 0.42s cubic-bezier(0.45, 0, 0.9, 0.6) backwards;
+}
+@keyframes kuru {
+  from {
+    transform: translateX(420px);
+  }
+  to {
+    transform: none;
+  }
+}
+.arrive {
+  animation: kuru 0.5s cubic-bezier(0.15, 0.7, 0.3, 1) backwards;
+}
+@keyframes michi {
+  from {
+    transform: translateY(-300px);
+  }
+  to {
+    transform: none;
+  }
+}
+.drop {
+  animation: michi 0.25s cubic-bezier(0.45, 0, 0.9, 0.6) backwards;
+}
+
+/* 自転車と本 */
+.half {
+  background: var(--asa-pale);
+  padding-top: 64px;
+  overflow: hidden;
+}
+.half .txt {
+  padding-inline: var(--g);
+}
+.half p {
+  margin-top: 12px;
+}
+.half .line {
+  margin-top: 18px;
+}
+.half .bike svg {
+  width: 134%;
+  margin: 26px 0 0 -39%;
+}
+.half .ground {
+  height: 16px;
+  background: var(--michi);
+  margin-top: -5.2vw;
+}
+.books {
+  padding: 56px 0 72px;
+  background: var(--asa-pale);
+}
+.books .txt {
+  padding-inline: var(--g);
+}
+.books p {
+  margin-top: 12px;
+}
+.books .pic2 {
+  margin-bottom: 28px;
+  border-bottom: 12px solid var(--michi);
+}
+.books .cap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding: 16px var(--g) 0;
+  font-weight: 700;
+}
+.books .cap span {
+  white-space: nowrap;
+}
+.books .cap b {
+  font-weight: 900;
+  font-size: 1.5rem;
+}
+
+/* 金額 */
+.price-s {
+  background: var(--asa);
+  padding: 64px 0 72px;
+}
+.price-s .lead {
+  margin-top: 12px;
+}
+.price-s .r p {
+  margin-top: 10px;
+}
+.slip {
+  position: relative;
+  background: #fff;
+  margin: 30px 6px 0 0;
+  padding: 34px 18px 18px;
+  box-shadow: 6px 7px 0 #F4D3CE, 7px 8px 0 1px #b98c87;
+  transform: rotate(-1.2deg);
+  background-image: radial-gradient(circle at 50% 50%, var(--asa) 4.2px, transparent 4.8px);
+  background-size: 22px 20px;
+  background-repeat: repeat-x;
+  background-position: 0 4px;
+}
+.slip h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  border-bottom: 3px solid var(--sumi);
+  padding-bottom: 6px;
+  line-height: 1.5;
+}
+.slip dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px dashed var(--sen);
+  padding: 9px 0;
+  line-height: 1.5;
+  font-size: 0.9375rem;
+}
+.slip dd {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.slip dl div:last-child {
+  border: 0;
+  align-items: baseline;
+  padding-top: 12px;
+}
+.slip dl div:last-child dd {
+  font-weight: 900;
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 44px;
+  line-height: 1.5;
+}
+th,
+td {
+  padding: 12px 0;
+  text-align: right;
+  border-bottom: 2px solid var(--sumi);
+  font-weight: 700;
+}
+th:first-child {
+  text-align: left;
+  padding-right: 8px;
+}
+thead th {
+  font-size: 0.875rem;
+  padding-bottom: 4px;
+}
+tbody th {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+td {
+  white-space: nowrap;
+  padding-left: 10px;
+}
+.extra {
+  margin-top: 28px;
+}
+.extra h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 20px;
+  line-height: 1.6;
+}
+.extra li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--sumi);
+  padding: 7px 0;
+  line-height: 1.55;
+}
+.extra li b {
+  white-space: nowrap;
+}
+
+/* 前の日と当日 */
+.day {
+  padding: 64px 0 0;
+  background: var(--shiro);
+}
+.day .lead {
+  margin-top: 12px;
+}
+.day .fridge {
+  width: 150px;
+  margin: 20px 0 -4px 26%;
+}
+.way {
+  position: relative;
+  padding: 26px 0 40px;
+}
+.way::before {
+  content: "";
+  position: absolute;
+  left: var(--g);
+  top: 0;
+  bottom: 0;
+  width: 58px;
+  background: linear-gradient(#fff, #fff) center / 4px 100% no-repeat, var(--michi);
+  background: repeating-linear-gradient(180deg, #fff 0 18px, transparent 18px 36px) center / 4px 100% no-repeat, var(--michi);
+}
+.way li {
+  position: relative;
+  padding: 0 var(--g) 26px calc(var(--g) + 78px);
+}
+.way b {
+  display: block;
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.way li::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--g) + 44px);
+  top: 0.95rem;
+  width: 26px;
+  height: 4px;
+  background: var(--sumi);
+}
+.way .car2 {
+  position: absolute;
+  left: calc(var(--g) - 9px);
+  top: -6px;
+  width: 78px;
+}
+.day .after {
+  background: var(--michi);
+  color: #fff;
+  padding: 18px var(--g) 22px;
+  font-weight: 700;
+}
+
+/* 載せないもの */
+.no {
+  background: var(--asa);
+  overflow: hidden;
+}
+.no .txt {
+  padding: 64px var(--g) 0;
+}
+.no p {
+  margin-top: 12px;
+}
+.no .sc {
+  position: relative;
+  height: 250px;
+  margin-top: 8px;
+}
+.no .sc .t {
+  position: absolute;
+  right: 62%;
+  bottom: 0;
+  height: 232px;
+}
+.no .sc .t svg {
+  height: 100%;
+  width: auto;
+}
+.no .sc .pn {
+  position: absolute;
+  right: 16px;
+  bottom: 9px;
+  width: 178px;
+}
+.no .sc::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 20px;
+  background: var(--michi);
+  z-index: 0;
+}
+.no .sc > * {
+  z-index: 1;
+}
+
+/* 質問 */
+.faq {
+  padding: 64px 0 72px;
+}
+.faq dt {
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  margin-top: 30px;
+}
+.faq dd {
+  margin-top: 4px;
+}
+
+/* 見積もり */
+.quote {
+  background: var(--asa-pale);
+  padding: 64px 0 80px;
+}
+.quote .warn {
+  margin-top: 14px;
+  font-weight: 700;
+}
+.tag {
+  position: relative;
+  margin-top: 30px;
+  background: #E9C79C;
+  padding: 20px 18px 18px 62px;
+  clip-path: polygon(34px 0, 100% 0, 100% 100%, 34px 100%, 0 calc(100% - 38px), 0 38px);
+}
+.tag::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 50%;
+  background: var(--asa-pale);
+  border: 6px solid #B4532F;
+}
+.tag h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.tag .sum {
+  font-weight: 900;
+  font-size: 1.25rem;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+.tag p {
+  line-height: 1.6;
+}
+.fill {
+  margin-top: 16px;
+}
+.field {
+  margin-top: 22px;
+}
+.field > label,
+.field legend {
+  font-weight: 700;
+  display: block;
+  line-height: 1.6;
+  padding: 0;
+}
+.field input[type=text],
+.field input[type=email],
+.field textarea {
+  width: 100%;
+  min-height: 54px;
+  border: 2px solid var(--hai);
+  border-radius: 0;
+  background: #fff;
+  padding: 10px 14px;
+  margin-top: 6px;
+}
+.field textarea {
+  min-height: 104px;
+}
+.opt {
+  display: grid;
+  gap: 0;
+  margin-top: 6px;
+}
+.opt label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 6px 14px;
+  border: 2px solid var(--hai);
+  background: #fff;
+  margin-top: -2px;
+  line-height: 1.4;
+}
+.opt input {
+  appearance: none;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--sumi);
+  border-radius: 50%;
+  background: #fff;
+}
+.opt input:checked {
+  border-width: 7px;
+}
+.opt label:has(:checked) {
+  background: var(--sumi);
+  color: #fff;
+  font-weight: 700;
+}
+.opt label:has(:checked) input {
+  border-color: #fff;
+  background: var(--sumi);
+}
+.err {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.err::before {
+  content: "!";
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  background: var(--sumi);
+  color: #fff;
+  text-align: center;
+  font-weight: 900;
+  line-height: 1.5em;
+}
+.field.bad input {
+  border-width: 4px !important;
+  border-color: var(--sumi) !important;
+}
+.quote .tape {
+  width: 100%;
+  margin-top: 28px;
+}
+
+/* 押したあと。伝票と同じ紙 */
+.done {
+  margin-top: 28px;
+  background: #fff;
+  padding: 42px 18px 24px;
+  background-image: radial-gradient(circle at 50% 50%, var(--asa-pale) 4.2px, transparent 4.8px);
+  background-size: 22px 20px;
+  background-repeat: repeat-x;
+  background-position: 0 4px;
+}
+.done h3 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1.5;
+}
+.done h3:focus {
+  outline: 0;
+  box-shadow: none;
+}
+.done > p {
+  margin-top: 8px;
+}
+.done h4 {
+  margin: 24px 0 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.5;
+  border-bottom: 3px solid var(--sumi);
+  padding-bottom: 6px;
+}
+.done dl div {
+  border-bottom: 1px dashed var(--sen);
+  padding: 9px 0;
+  line-height: 1.6;
+}
+.done dt {
+  font-size: 0.875rem;
+  color: var(--hai);
+}
+.done dd {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.done .line {
+  margin-top: 24px;
+}
+
+/* 工夫した点・フッター */
+.made {
+  background: var(--michi);
+  color: #fff;
+  padding: 64px 0 72px;
+}
+.made dt {
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  margin-top: 28px;
+}
+.made dd {
+  margin-top: 4px;
+}
+footer {
+  background: var(--sumi);
+  color: #fff;
+  padding: 40px 0 48px;
+  font-size: 0.9375rem;
+}
+footer .logo {
+  font-size: min(1.25rem, 8vw);
+  margin-right: 0;
+}
+footer p {
+  margin-top: 12px;
+}
+
+@media (max-width: 359px) {
+  h2.hira {
+    font-size: min(1.3125rem, 7.5vw);
+  }
+  .count {
+    grid-template-columns: 42px 1fr auto;
+  }
+  .hero .lead {
+    font-size: 0.875rem;
+  }
+  .head .tape {
+    padding-inline: 12px;
+  }
+  .logo {
+    font-size: 0.9375rem;
+  }
+  .gauges {
+    grid-template-columns: repeat(auto-fit, minmax(8.2rem, 1fr));
+  }
+  .gauge .num {
+    font-size: 1.9rem;
+  }
+  .two .gauge .row b {
+    font-size: 1.375rem;
+  }
+  .item .nm {
+    letter-spacing: -.06em;
+  }
+  .floor {
+    gap: 4px;
+  }
+  .item .nm {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-height: 700px) {
+  .gauges {
+    padding-top: 5px;
+    min-height: 76px;
+  }
+  .two .gauges {
+    min-height: 104px;
+  }
+  .two .scene {
+    height: calc(clamp(150px, 31vh, 270px) - 28px);
+    height: calc(clamp(150px, 31svh, 270px) - 28px);
+  }
+  .two .gauge .row b {
+    font-size: 1.375rem;
+  }
+  .item .pic {
+    height: 66px;
+  }
+  .item:nth-child(n + 5) .pic {
+    height: 40px;
+  }
+  .item .nm {
+    padding-top: 4px;
+  }
+}
+
+@media (min-width: 40em) {
+  :root {
+    --g: 40px;
+  }
+  h2.hira {
+    font-size: 2rem;
+  }
+  .hero h1 {
+    font-size: 4rem;
+  }
+  .hero .car {
+    height: clamp(240px, calc(100vh - 520px), 460px);
+    height: clamp(240px, calc(100svh - 520px), 460px);
+  }
+  .hero .road {
+    margin-top: -30px;
+    padding-top: 36px;
+  }
+  .act .tape,
+  .goal .tape,
+  .quote .tape {
+    width: auto;
+    min-width: 320px;
+  }
+  .hero .price {
+    text-align: left;
+  }
+  .half .bike svg {
+    width: 80%;
+    margin-left: 0;
+  }
+  .half .ground {
+    margin-top: -3.2vw;
+  }
+  .books .pic2 svg {
+    width: 70%;
+  }
+  .floor {
+    gap: 4px 16px;
+  }
+  .item .nm {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 68.75em) {
+  /* 左の端をそろえる。広い画面では中身を1312pxで止める */
+  :root {
+    --g: max(64px, calc(50vw - 656px));
+  }
+  .bar,
+  .hero {
+    --g: max(64px, calc(50vw - 780px));
+  }
+  .wrap {
+    max-width: none;
+  }
+  h2.hira {
+    font-size: 2.375rem;
+  }
+  .hero {
+    height: calc(100vh - 44px);
+    height: calc(100svh - 44px);
+    min-height: 640px;
+    max-height: 980px;
+    display: flex;
+    flex-direction: column;
+  }
+  .head {
+    padding-block: 18px;
+  }
+  .logo {
+    font-size: 1.375rem;
+  }
+  .hero .copy {
+    position: relative;
+    z-index: 2;
+    padding-top: clamp(0px, 3vh, 36px);
+    padding-top: clamp(0px, 3svh, 36px);
+  }
+  .hero .eyebrow {
+    font-size: 1.25rem;
+  }
+  .hero h1 {
+    font-size: clamp(3.2rem, min(5vw, 9vh), 5.2rem);
+    font-size: clamp(3.2rem, min(5vw, 9svh), 5.2rem);
+    margin: 6px 0 0;
+  }
+  .hero .lead {
+    position: absolute;
+    left: var(--g);
+    top: 100%;
+    margin-top: clamp(14px, 4vh, 44px);
+    margin-top: clamp(14px, 4svh, 44px);
+    width: min(26vw, 390px);
+    font-size: 1.0625rem;
+    line-height: 1.85;
+  }
+  .hero .car {
+    position: absolute;
+    margin: 0;
+    left: 0;
+    right: 0;
+    bottom: 78px;
+    height: min(66vh, 43vw, 680px);
+    height: min(66svh, 43vw, 680px);
+  }
+  .hero .car svg {
+    right: max(0.8vw, calc(50vw - 760px));
+  }
+  .hero .road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 112px;
+    margin: 0;
+    padding: 0 var(--g);
+  }
+  .hero .act {
+    position: absolute;
+    left: var(--g);
+    bottom: 26px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .act .tape {
+    min-height: 64px;
+    font-size: 1.25rem;
+  }
+  .hero .price {
+    margin: 0;
+    color: #fff;
+    font-size: 1rem;
+  }
+  .load {
+    background: var(--asa);
+  }
+  .load .intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 60px;
+    padding-block: 72px 28px;
+  }
+  .load .intro p {
+    margin-top: 16px;
+  }
+  .load .tools {
+    align-self: end;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    justify-content: flex-end;
+  }
+  .deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(440px, 1fr);
+    background: #fff;
+  }
+  .deck > .left {
+    background: var(--asa);
+  }
+  .stage {
+    top: 0;
+  }
+  .gauges {
+    padding: 20px var(--g) 0;
+    min-height: 128px;
+  }
+  .gauge .num {
+    font-size: 3.75rem;
+  }
+  .gauge.zero .num {
+    font-size: 3.4rem;
+  }
+  .gauge .v {
+    font-size: 1.25rem;
+  }
+  .gauge .k {
+    font-size: 1rem;
+  }
+  .meter {
+    height: 12px;
+    margin-top: 10px;
+  }
+  .two .gauge h3 {
+    font-size: 1.125rem;
+  }
+  .two .gauge .row {
+    font-size: 1.125rem;
+  }
+  .two .gauge .row b {
+    font-size: 2.375rem;
+  }
+  .scene {
+    height: min(54vh, 44vw);
+    height: min(54svh, 44vw);
+  }
+  .two .gauges {
+    min-height: 176px;
+  }
+  .two .scene {
+    height: calc(min(54vh, 44vw) - 48px);
+    height: calc(min(54svh, 44vw) - 48px);
+  }
+  .scene svg {
+    right: 3%;
+  }
+  .result {
+    padding: 16px var(--g);
+    min-height: 96px;
+    font-size: 1.0625rem;
+  }
+  .result .mark {
+    width: 40px;
+    height: 40px;
+  }
+  .item input,
+  .step button {
+    scroll-margin: 24px 0;
+  }
+  .pick {
+    padding: 20px var(--g) 0 48px;
+  }
+  .item .pic {
+    height: 92px;
+  }
+  .item:nth-child(n + 5) .pic {
+    height: 60px;
+  }
+  .goal {
+    padding: 22px var(--g) 48px 48px;
+  }
+  .half {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    align-items: end;
+    padding-top: 80px;
+    position: relative;
+  }
+  .half .txt {
+    padding: 0 0 110px var(--g);
+  }
+  .half .bike svg {
+    width: 100%;
+  }
+  .half .ground {
+    position: absolute;
+    inset: auto 0 0;
+    height: 34px;
+    margin: 0;
+  }
+  .half .bike {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 6px;
+  }
+  .books {
+    display: grid;
+    grid-template-columns: 6fr 6fr;
+    align-items: center;
+    gap: 24px 72px;
+    padding-block: 88px;
+  }
+  .books .pic2 {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+  .books .pic2 svg {
+    width: 100%;
+    max-width: 660px;
+    margin-left: auto;
+  }
+  .books .txt {
+    padding: 0 24px 0 0;
+    max-width: 580px;
+    align-self: end;
+  }
+  .books .cap {
+    padding: 0;
+    align-self: start;
+  }
+  .price-s .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 80px;
+    padding-inline: var(--g);
+  }
+  .price-s,
+  .quote,
+  .faq,
+  .made {
+    padding-block: 96px;
+  }
+  .extra {
+    margin-top: 24px;
+  }
+  .slip {
+    align-self: start;
+    margin-top: 8px;
+    padding: 44px 34px 28px;
+  }
+  .day {
+    padding-top: 96px;
+  }
+  .day .top {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    align-items: end;
+  }
+  .day .top > div:first-child {
+    padding-bottom: 96px;
+  }
+  .day .lead {
+    max-width: 36em;
+  }
+  .day .fridge {
+    width: 210px;
+    margin: 0;
+  }
+  .way {
+    padding: 0 0 64px;
+    margin-top: 0;
+  }
+  .way::before {
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 74px;
+    bottom: auto;
+    background: repeating-linear-gradient(90deg, #fff 0 34px, transparent 34px 68px) center / 100% 5px no-repeat, var(--michi);
+  }
+  .way ol {
+    display: grid;
+    grid-template-columns: 1.25fr repeat(5, 1fr);
+    gap: 28px;
+    padding: 100px var(--g) 0;
+  }
+  .way li {
+    padding: 0;
+    font-size: 0.9375rem;
+  }
+  .way li::before {
+    left: 0;
+    top: -46px;
+    width: 4px;
+    height: 36px;
+  }
+  .way .car2 {
+    left: 0;
+    top: -128px;
+    width: 136px;
+  }
+  .no {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+  .no .txt {
+    padding: 96px 0 110px var(--g);
+  }
+  .no .sc {
+    height: auto;
+    position: static;
+  }
+  .no .sc .t {
+    right: auto;
+    left: auto;
+    right: -250px;
+    height: 330px;
+    bottom: 12px;
+  }
+  .no .sc .pn {
+    right: 26%;
+    width: 270px;
+    bottom: 17px;
+  }
+  .no .sc::after {
+    height: 36px;
+  }
+  .faq dl,
+  .made dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 80px;
+  }
+  .quote .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 80px;
+  }
+  .quote form > fieldset:first-of-type,
+  .done {
+    margin-top: 0;
+  }
+}
+
+/* 文字を大きくした人と背の低い画面では固定しない。横向きのスマホは左右に分ける */
+@media (max-width: 68.74em) and (max-height: 30em) {
+  .stage {
+    position: static;
+  }
+  .item input,
+  .step button {
+    scroll-margin: 24px 0;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 68.74em) and (max-height: 500px) and (min-height: 320px) {
+  .head {
+    padding-block: 4px;
+  }
+  .hero .copy {
+    padding-top: 0;
+  }
+  .hero .eyebrow,
+  .hero .lead {
+    max-width: 50%;
+  }
+  .hero .lead {
+    font-size: 0.875rem;
+  }
+  .hero h1 {
+    font-size: min(4.7vw, 2.4rem);
+  }
+  .hero .car {
+    position: absolute;
+    right: 0;
+    bottom: 66px;
+    width: 54%;
+    height: min(calc(100vh - 150px), 30vw);
+    height: min(calc(100svh - 150px), 30vw);
+  }
+  .hero .road {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .act {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .act .tape {
+    min-width: 270px;
+  }
+  .hero .price {
+    margin: 0;
+    text-align: left;
+  }
+  .deck {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .deck > .left {
+    background: var(--asa);
+  }
+  .stage {
+    position: sticky;
+  }
+  :root {
+    --g: 20px;
+  }
+  .gauges {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gauge .num {
+    font-size: 1.9rem;
+  }
+  .result {
+    min-height: 88px;
+  }
+  .goal .tape {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* 文字を大きくしたとき、荷物の名前がとなりに重ならないよう、列をへらす */
+@media (max-width: 19em) {
+  .floor {
+    grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr));
+  }
+}
+
+/* 文字を大きくしたとき、表の行の名前と、数で入れるものの名前を上の段に出す */
+@media (max-width: 17em) {
+  tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid var(--sumi);
+  }
+  tr > :first-child {
+    grid-column: 1/-1;
+  }
+  th,
+  td {
+    border: 0;
+    padding: 4px 0;
+  }
+  td {
+    font-size: 0.875rem;
+  }
+  h2.hira {
+    font-size: 7.5vw;
+  }
+  .count {
+    grid-template-columns: 52px 1fr;
+  }
+  .count .step {
+    grid-column: 2;
+  }
+  .slip dl div {
+    flex-wrap: wrap;
+  }
+  .slip dl div:last-child dd {
+    font-size: 1.5rem;
+  }
+  .books .cap span {
+    white-space: normal;
+  }
+  .books .cap b {
+    display: inline-block;
+  }
+  .slip dd {
+    margin-left: auto;
+  }
+  .bar .wrap {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 色を強制する設定。絵と目盛りは残し、線を足す。行のつまった所は、文字の後ろにしかれる地がとなりの行を隠すので、色を自分で指定する */
+@media (forced-colors: active) {
+  .hero .copy,
+  .gauges,
+  .item .nm {
+    forced-color-adjust: none;
+    --sumi: CanvasText;
+    --asa: Canvas;
+    --aki: Canvas;
+    color: CanvasText;
+  }
+  .gauge.zero .v {
+    color: Canvas;
+  }
+  .item .ck,
+  .err::before {
+    outline: 1px solid CanvasText;
+  }
+  svg,
+  svg *,
+  .way::before,
+  .err::before,
+  .item .ck,
+  .stage .result {
+    forced-color-adjust: none;
+  }
+  .tape {
+    border: 2px solid ButtonText;
+  }
+  .tape::before {
+    display: none;
+  }
+  .gauge.zero .v {
+    outline: 2px solid;
+  }
+  .ground,
+  .road,
+  .no .sc::after {
+    border-top: 2px solid CanvasText;
+  }
+  .opt label:has(:checked) {
+    outline: 3px solid Highlight;
+    outline-offset: -6px;
+  }
+}
