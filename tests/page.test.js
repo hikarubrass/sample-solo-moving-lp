@@ -63,6 +63,12 @@ for (const [file, html] of Object.entries(PAGES)) {
   });
 }
 
+test('design/ の見本のページも、全部 noindex になっている', () => {
+  for (const file of fs.readdirSync(path.join(root, 'design')).filter((name) => name.endsWith('.html'))) {
+    assert.match(read(`design/${file}`), /<meta name="robots" content="noindex">/, file);
+  }
+});
+
 test('スクリプトとスタイルに、通信・保存・外の読み込みがない', () => {
   const files = ['style.css', ...fs.readdirSync(path.join(root, 'js')).map((file) => `js/${file}`)];
   for (const file of files) {
