@@ -1100,6 +1100,14 @@ td {
   border-color: #fff;
   background: var(--sumi);
 }
+/* キーボードで移ったとき、枠とフォーカスの線まで画面に入れる */
+.field input,
+.field textarea {
+  scroll-margin-block: 24px;
+}
+.field .opt input {
+  scroll-margin-block: 3rem; /* 丸は小さいので、行の枠の分まで */
+}
 .err {
   display: flex;
   gap: 8px;
