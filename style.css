@@ -146,8 +146,11 @@ th,
 .field legend,
 .field label,
 .tag h3,
+.tag .sum,
 .done h3,
-.done dt {
+.done dt,
+.count,
+.two .out {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }

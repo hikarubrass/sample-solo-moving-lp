@@ -11,7 +11,7 @@
   function showLoad() {
     const load = Deck.chosen();
     $('tag-text').textContent = load ? load.names : '荷物はまだ選んでいません。このままでも頼めます。';
-    $('tag-sum').textContent = load ? load.amount : '';
+    setPhrases($('tag-sum'), load ? load.amount : '');
     $('tag-sum').hidden = !load;
     $('tag-link').textContent = load ? '積み直す' : '荷物を積む';
     if (!done.hidden) out('load').textContent = load ? `${load.names}／${load.amount}` : NONE;
@@ -19,7 +19,7 @@
 
   // 言葉の途中で折れないように、区切りのよい所にだけ wbr を入れる
   function setPhrases(place, text) {
-    const phrases = text.match(/メール|.+?(?:までで|て(?=ください)|[。、・をはの）]|$)/g) || [];
+    const phrases = text.match(/メール|軽トラ|載り|きらない|.+?(?:までで|て(?=ください)|に(?=載り)|[。、・をはの）]|$)/g) || [];
     place.replaceChildren(...phrases.flatMap((phrase) => [phrase, document.createElement('wbr')]));
   }
 
