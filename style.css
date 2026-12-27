@@ -150,7 +150,9 @@ th,
 .done h3,
 .done dt,
 .count,
-.two .out {
+.two .out,
+.hero .eyebrow,
+.goal .yen {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
