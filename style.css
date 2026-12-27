@@ -155,10 +155,8 @@ label,
   transform-origin: 0 0;
   line-height: 1.24;
   font-feature-settings: "palt";
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
-/* 改行するのは、文節のあいだ（wbr）だけ。いちばん長い文節は9字なので、
+/* 改行するのは、文節（span）のあいだだけ。いちばん長い文節は9字なので、
    置かれた幅の 1 / (9 × 1.32) = 8.4% までの大きさなら、どの幅でも1行に収まる */
 h2 {
   container-type: inline-size;
@@ -307,11 +305,12 @@ h2 .hira span {
   font-size: min(11.5vw, 3.5rem);
   line-height: 1.13;
   margin: 2px 0 8px;
-  white-space: nowrap;
   letter-spacing: -.01em;
+  max-width: 8em;
 }
+/* 1行に1つずつ並ぶ幅。display: block や br だと、読み上げる名前に空白が入る */
 .hero h1 span {
-  display: block;
+  white-space: nowrap;
 }
 .hero .copy {
   padding: 4px var(--g) 0;
@@ -569,8 +568,6 @@ h2 .hira span {
   height: 50px;
 }
 .item .nm {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
   font-feature-settings: "palt";
   letter-spacing: -.03em;
   font-size: 0.75rem;
@@ -579,7 +576,6 @@ h2 .hira span {
   min-height: 44px;
 }
 .par {
-  display: inline-block;
   white-space: nowrap;
   margin-left: -.45em;
 }

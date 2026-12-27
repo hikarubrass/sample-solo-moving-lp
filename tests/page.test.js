@@ -88,10 +88,9 @@ test('ページに書いてある絵は、計算どおりの積み方になっ�
   assert.ok(text.includes(`あと${books.space}箱分`) && text.includes(`あと${books.rest}kg`));
 });
 
-test('言葉を分ける wbr は、もとの見出しと荷物の名前だけ。ボタンや欄の名前は、空白の入らない nb で分ける', () => {
-  for (const [, inner] of index.matchAll(/<(?:a|button|label|legend|dt|th|h3)\b(?! class="item")[^>]*>(.*?)<\/(?:a|button|label|legend|dt|th|h3)>/g)) {
-    assert.doesNotMatch(inner, /<wbr/);
-  }
+test('wbr を使わない。読み上げる名前に空白が入るため、言葉は span で分ける', () => {
+  for (const html of Object.values(PAGES)) assert.doesNotMatch(html, /<wbr/);
+  for (const file of fs.readdirSync(path.join(root, 'js'))) assert.doesNotMatch(read(`js/${file}`), /<wbr|'wbr'/, file);
 });
 
 test('節の見出しは文節ごとに分かれ、文節は、幅いっぱいに収まる9字まで', () => {
@@ -99,7 +98,7 @@ test('節の見出しは文節ごとに分かれ、文節は、幅いっぱい�
   assert.equal(headings.length, index.match(/<h2/g).length);
   for (const heading of headings) {
     const phrases = [...heading.matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
-    assert.equal(heading, `<span class="hira">${phrases.map((phrase) => `<span>${phrase}</span>`).join('<wbr>')}</span>`);
+    assert.equal(heading, `<span class="hira">${phrases.map((phrase) => `<span>${phrase}</span>`).join('')}</span>`);
     for (const phrase of phrases) assert.ok(phrase.length <= 9, phrase);
   }
 });
