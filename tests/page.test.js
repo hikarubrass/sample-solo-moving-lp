@@ -58,7 +58,7 @@ for (const [file, html] of Object.entries(PAGES)) {
     assert.match(html, /<meta name="robots" content="noindex">/);
     assert.match(html, /connect-src 'none'; form-action 'none'/);
     assert.match(html, /<title>[^<]*【制作サンプル】<\/title>/);
-    assert.match(html, /制作サンプル・架空の会社です/);
+    assert.match(html.replaceAll('<wbr>', ''), /制作サンプル・架空の会社です/);
     assert.equal(html.includes('href="#made"'), file === 'index.html');
   });
 }

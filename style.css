@@ -139,7 +139,8 @@ th,
 .err,
 .tape,
 .line,
-.plain {
+.plain,
+.bar {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -275,6 +276,7 @@ h2 .hira span {
   max-width: none;
 }
 .bar a {
+  flex: none;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
