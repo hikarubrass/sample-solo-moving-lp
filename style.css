@@ -140,7 +140,14 @@ th,
 .tape,
 .line,
 .plain,
-.bar {
+.bar,
+.faq dt,
+.made dt,
+.field legend,
+.field label,
+.tag h3,
+.done h3,
+.done dt {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
