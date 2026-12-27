@@ -17,13 +17,21 @@
     if (!done.hidden) out('load').textContent = load ? `${load.names}／${load.amount}` : NONE;
   }
 
+  // 言葉の途中で折れないように、区切りのよい所にだけ wbr を入れる
+  function setPhrases(place, text) {
+    const phrases = text.match(/メール|.+?(?:までで|て(?=ください)|[。、・をはの）]|$)/g) || [];
+    place.replaceChildren(...phrases.flatMap((phrase) => [phrase, document.createElement('wbr')]));
+  }
+
   // まちがいの出る欄は、文字を書く欄だけ
   function showError(key, text = '') {
     const line = $(`${key}-error`);
     if (!line) return;
     const input = form.elements[key];
     form.querySelector(`[data-field="${key}"]`).classList.toggle('bad', Boolean(text));
-    line.textContent = text;
+    const words = document.createElement('span');
+    setPhrases(words, text);
+    line.replaceChildren(words);
     line.hidden = !text;
     input.setAttribute('aria-describedby', text ? `${key}-hint ${key}-error` : `${key}-hint`);
     if (text) input.setAttribute('aria-invalid', 'true');

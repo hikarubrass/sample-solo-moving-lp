@@ -135,7 +135,8 @@ th,
 .slip h3,
 .slip dt,
 .extra h3,
-.extra li {
+.extra li,
+.err {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -688,6 +689,7 @@ h2 .hira span {
   font-size: 0.875rem;
   line-height: 1.7;
   color: var(--hai);
+  overflow-wrap: anywhere;
 }
 .goal .note {
   margin-top: 14px;
@@ -1147,6 +1149,9 @@ td {
   text-align: center;
   font-weight: 900;
   line-height: 1.5em;
+}
+.err span {
+  min-width: 0;
 }
 .field.bad input {
   border-width: 4px !important;
