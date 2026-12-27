@@ -80,7 +80,7 @@ const Deck = (() => {
     showScene(before, added);
     $('result').innerHTML = `<svg class="mark" viewBox="0 0 30 30" aria-hidden="true">${MARKS[kind]}</svg><span>${text}</span>`;
     $('yen').innerHTML = price
-      ? `平日・<wbr>同じ市内なら ${Words.yen(price)}<span class="nw">（見本の金額・<wbr>税込）</span>`
+      ? `平日・同じ市内なら ${Words.yen(price)}<span class="nw">（見本の金額・<span class="nb">税込）</span></span>`
       : '';
     showControls();
   }

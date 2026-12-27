@@ -130,42 +130,21 @@ label,
   padding-inline: var(--g);
 }
 
-/* 言葉の途中では折らない。折ってよい所は HTML の wbr で決め、それでも入らないときだけ途中で折る */
-th,
-.slip h3,
-.slip dt,
-.extra h3,
-.extra li,
-.err,
-.tape,
-.line,
-.plain,
-.bar,
-.faq dt,
-.made dt,
-.field legend,
-.field label,
-.tag h3,
-.tag .sum,
-.done h3,
-.done dt,
+/* 言葉の途中では折らない。nb で囲んだ言葉のあいだだけで折る。
+   wbr だと、読み上げる名前に空白が入るので使わない。zoom は、文字を大きくしたときだけ、中の nb のあいだでも折る */
+.nb {
+  white-space: nowrap;
+}
+.count,
+.goal .yen,
+.two .out {
+  word-break: keep-all;
+}
 .count,
 .two .out,
-.hero .eyebrow,
-.goal .yen {
-  word-break: keep-all;
+.err,
+.tag .sum {
   overflow-wrap: anywhere;
-}
-/* 折ってよい所のうち、sp はスマホの幅、zoom は文字を大きくしたときだけ使う */
-wbr.sp,
-wbr.zoom {
-  display: none;
-}
-
-@media (max-width: 26.8em) {
-  wbr.sp {
-    display: inline;
-  }
 }
 
 /* 平体。段ボールやトラックの横腹に刷る、平たくつぶした太い字 */
@@ -694,6 +673,7 @@ h2 .hira span {
   padding: 20px var(--g) 72px;
 }
 .goal .yen {
+  font-size: min(1rem, 9.6vw);
   font-weight: 700;
   margin-bottom: 10px;
   min-height: 1.8em;
@@ -1068,7 +1048,7 @@ td {
 }
 .tag .sum {
   font-weight: 900;
-  font-size: 1.25rem;
+  font-size: min(1.25rem, 10vw);
   margin-top: 6px;
   line-height: 1.4;
 }
@@ -1794,8 +1774,8 @@ footer p {
 
 /* 文字を大きくしたとき、荷物の名前がとなりに重ならないよう、列をへらす。言葉も、もう少し細かく折る */
 @media (max-width: 19em) {
-  wbr.zoom {
-    display: inline;
+  .nb.zoom {
+    white-space: normal;
   }
   .floor {
     grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr));

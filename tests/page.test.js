@@ -58,7 +58,7 @@ for (const [file, html] of Object.entries(PAGES)) {
     assert.match(html, /<meta name="robots" content="noindex">/);
     assert.match(html, /connect-src 'none'; form-action 'none'/);
     assert.match(html, /<title>[^<]*【制作サンプル】<\/title>/);
-    assert.match(html.replaceAll('<wbr>', ''), /制作サンプル・架空の会社です/);
+    assert.match(html.replace(/<[^>]+>/g, ''), /制作サンプル・架空の会社です/);
     assert.equal(html.includes('href="#made"'), file === 'index.html');
   });
 }
@@ -88,6 +88,12 @@ test('ページに書いてある絵は、計算どおりの積み方になっ�
   assert.ok(text.includes(`あと${books.space}箱分`) && text.includes(`あと${books.rest}kg`));
 });
 
+test('言葉を分ける wbr は、もとの見出しと荷物の名前だけ。ボタンや欄の名前は、空白の入らない nb で分ける', () => {
+  for (const [, inner] of index.matchAll(/<(?:a|button|label|legend|dt|th|h3)\b(?! class="item")[^>]*>(.*?)<\/(?:a|button|label|legend|dt|th|h3)>/g)) {
+    assert.doesNotMatch(inner, /<wbr/);
+  }
+});
+
 test('節の見出しは文節ごとに分かれ、文節は、幅いっぱいに収まる9字まで', () => {
   const headings = [...index.matchAll(/<h2>(.*?)<\/h2>/g)].map((m) => m[1]);
   assert.equal(headings.length, index.match(/<h2/g).length);
@@ -113,7 +119,7 @@ test('荷物を選ぶ所は、計算の荷物と最初の数に合う', () => {
 test('金額は、どこでも同じ', () => {
   const { price } = Words.result(Pack.plan(Pack.ROOM));
   assert.ok(text.includes(`平日・同じ市内なら、1台${Words.yen(price)}（見本の金額・税込）`));
-  const row = index.match(/同じ市内<wbr>（15km<wbr class="zoom">まで）<\/th><td[^>]*>([^<]+)<\/td><td[^>]*>([^<]+)</);
+  const row = index.match(/<th[^>]*>(?:<span[^>]*>)*同じ市内.*?<\/th><td[^>]*>([^<]+)<\/td><td[^>]*>([^<]+)</);
   assert.deepEqual([number(row[1]), number(row[2])], [price, price * 2]);
   const slip = [...index.match(/class="slip"[\s\S]*?<\/dl>/)[0].matchAll(/<dd>([^<]+)<\/dd>/g)].map((m) => number(m[1]));
   assert.equal(slip[0], price);

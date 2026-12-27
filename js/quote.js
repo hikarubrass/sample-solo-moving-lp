@@ -17,10 +17,16 @@
     if (!done.hidden) out('load').textContent = load ? `${load.names}／${load.amount}` : NONE;
   }
 
-  // 言葉の途中で折れないように、区切りのよい所にだけ wbr を入れる
+  // 言葉の途中で折れないように、区切りごとに包む。長いメールアドレスだけは、包まずに途中でも折る
   function setPhrases(place, text) {
-    const phrases = text.match(/メール|軽トラ|載り|きらない|.+?(?:までで|て(?=ください)|に(?=載り)|[。、・をはの）]|$)/g) || [];
-    place.replaceChildren(...phrases.flatMap((phrase) => [phrase, document.createElement('wbr')]));
+    const phrases = text.match(/メール|載りきらない|.+?(?:までで|て(?=ください)|に(?=載り)|[。、・をはの）]|$)/g) || [];
+    place.replaceChildren(...phrases.map((phrase) => {
+      if (phrase.includes('@')) return phrase;
+      const part = document.createElement('span');
+      part.className = 'nb';
+      part.textContent = phrase;
+      return part;
+    }));
   }
 
   // まちがいの出る欄は、文字を書く欄だけ
