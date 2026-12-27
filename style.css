@@ -136,7 +136,10 @@ th,
 .slip dt,
 .extra h3,
 .extra li,
-.err {
+.err,
+.tape,
+.line,
+.plain {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
