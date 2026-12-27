@@ -113,7 +113,7 @@ test('荷物を選ぶ所は、計算の荷物と最初の数に合う', () => {
 test('金額は、どこでも同じ', () => {
   const { price } = Words.result(Pack.plan(Pack.ROOM));
   assert.ok(text.includes(`平日・同じ市内なら、1台${Words.yen(price)}（見本の金額・税込）`));
-  const row = index.match(/同じ市内（15kmまで）<\/th><td[^>]*>([^<]+)<\/td><td[^>]*>([^<]+)</);
+  const row = index.match(/同じ市内<wbr>（15km<wbr class="zoom">まで）<\/th><td[^>]*>([^<]+)<\/td><td[^>]*>([^<]+)</);
   assert.deepEqual([number(row[1]), number(row[2])], [price, price * 2]);
   const slip = [...index.match(/class="slip"[\s\S]*?<\/dl>/)[0].matchAll(/<dd>([^<]+)<\/dd>/g)].map((m) => number(m[1]));
   assert.equal(slip[0], price);
